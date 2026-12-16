@@ -8,6 +8,26 @@
 <link rel="icon" href="favicon.png">
 <style>x-dc{display:none}</style>
 <link rel="stylesheet" href="site.css">
+<style>
+.yeti-armR{transform-box:view-box;transform-origin:246px 206px}
+.yeti-armL{transform-box:view-box;transform-origin:84px 222px}
+.yeti-body{transform-box:view-box;transform-origin:160px 380px}
+.yeti.idle .yeti-body{animation:yBreath 3.2s ease-in-out infinite}
+.yeti.spinning .yeti-armR{animation:yCrank .45s ease-in-out infinite alternate}
+.yeti.spinning .yeti-body{animation:yShake .09s linear infinite alternate}
+.yeti.spinning .yeti-brows{transform:translateY(5px)}
+.yeti.spinning .yeti-mouth{d:path("M140 160 Q160 150 182 160")}
+.yeti .grr{animation:yPop .35s ease-out both, yGrr .18s linear .35s infinite alternate}
+@keyframes yBreath{50%{transform:scale(1.015,.985)}}
+@keyframes yCrank{from{transform:rotate(-30deg)}to{transform:rotate(16deg)}}
+@keyframes yShake{from{transform:translate(-2px,0) rotate(-.6deg)}to{transform:translate(2px,0) rotate(.6deg)}}
+@keyframes yPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes yGrr{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.still .yeti *, .still .yeti{animation:none !important}
+@media (prefers-reduced-motion: reduce){.yeti *, .yeti{animation:none !important}}
+@media (max-width: 700px){.tz-stage{padding-left:22% !important}.tz-stage .yeti{width:34% !important}}
+</style>
+
 <script src="events.js"></script>
 <script src="dc-lite.js" defer></script>
 </head>
@@ -98,22 +118,88 @@ Accessibilité</button>
 </fieldset>
 <p style="margin: 18px 0 0; font-size: 15px; color: #4A423D" aria-live="polite">{{countLabel}}</p>
 <button type="button" data-spin onClick="{{spin}}" disabled="{{cantSpin}}" style="margin-top: 22px; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background: #CF1D29; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; cursor: pointer; box-shadow: 0 5px 0 #8E1019; opacity: {{spinOpacity}}">{{spinLabel}}</button>
+<button type="button" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="margin: 22px 0 0 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2B2522; background: #FFFFFF; color: #2B2522; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">{{soundLabel}}</button>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
-<div style="position: relative; width: min(100%, 480px); aspect-ratio: 1 / 1">
-<div aria-hidden="true" style="position: absolute; left: 50%; top: -6px; z-index: 2; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 38px solid #2B2522; filter: drop-shadow(0 4px 3px rgba(0,0,0,.25))"></div>
-<svg class="tz-wheel" role="img" aria-label="{{wheelLabel}}" viewBox="0 0 400 400" style="width: 100%; height: 100%; display: block; transform: rotate({{rot}}deg); transition: {{transition}}">
-<circle cx="200" cy="200" r="196" fill="#2B2522"></circle>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; justify-content: center">
+<div class="tz-stage" style="position: relative; width: min(100%, 640px); padding-left: 30%; box-sizing: border-box">
+<div style="position: relative; width: 100%; aspect-ratio: 1 / 1">
+<svg aria-hidden="true" viewBox="0 0 60 70" style="position: absolute; left: 50%; top: -14px; z-index: 3; width: 13%; transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3))">
+<defs><radialGradient id="pinG" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FF8A91"></stop><stop offset=".5" stop-color="#E02A36"></stop><stop offset="1" stop-color="#8E1019"></stop></radialGradient></defs>
+<path d="M30 68 C 18 48, 4 38, 4 24 A 26 26 0 0 1 56 24 C 56 38, 42 48, 30 68 Z" fill="url(#pinG)"></path>
+<ellipse cx="22" cy="16" rx="9" ry="6" fill="#FFFFFF" opacity=".7"></ellipse>
+</svg>
+<svg class="tz-wheel" role="img" aria-label="{{wheelLabel}}" viewBox="0 0 400 400" style="width: 100%; height: 100%; display: block; overflow: visible; transform: rotate({{rot}}deg); transition: {{transition}}">
+<defs>
+<radialGradient id="rimG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#FF6B74"></stop><stop offset=".55" stop-color="#D3202C"></stop><stop offset="1" stop-color="#7E0D15"></stop></radialGradient>
+<radialGradient id="domeG" cx="40%" cy="28%" r="70%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"></stop><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".12"></stop><stop offset="1" stop-color="#000000" stop-opacity=".22"></stop></radialGradient>
+<radialGradient id="hubG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".6" stop-color="#F0EEE9"></stop><stop offset="1" stop-color="#C9C0B2"></stop></radialGradient>
+<radialGradient id="bulbG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".5" stop-color="#FFE9A8"></stop><stop offset="1" stop-color="#E9A62B"></stop></radialGradient>
+</defs>
+<circle cx="200" cy="206" r="196" fill="rgba(43,37,34,.25)"></circle>
+<circle cx="200" cy="200" r="196" fill="url(#rimG)"></circle>
+<path d="M 52 140 A 160 160 0 0 1 160 30" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".45"></path>
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="16"><circle cx="{{b.x}}" cy="{{b.y}}" r="6.5" fill="url(#bulbG)"></circle></sc-for>
+<circle cx="200" cy="200" r="174" fill="#FFFFFF"></circle>
 <sc-if value="{{single}}" hint-placeholder-val="{{ false }}">
-<circle cx="200" cy="200" r="186" fill="{{singleColor}}"></circle>
+<circle cx="200" cy="200" r="170" fill="{{singleColor}}"></circle>
 </sc-if>
 <sc-for list="{{segs}}" as="s" hint-placeholder-count="8">
-<path d="{{s.d}}" fill="{{s.color}}" stroke="#F0EEE9" stroke-width="3"></path>
-<text transform="rotate({{s.rot}} 200 200)" x="372" y="205" text-anchor="end" fill="#FFFFFF" font-family="DM Sans, sans-serif" font-weight="700" font-size="{{s.fs}}">{{s.label}}</text>
+<path d="{{s.d}}" fill="{{s.color}}" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"></path>
 </sc-for>
-<circle cx="200" cy="200" r="44" fill="#F0EEE9" stroke="#2B2522" stroke-width="5"></circle>
-<image href="3479379804.png" x="164" y="183" width="72" height="34"></image>
+<circle cx="200" cy="200" r="170" fill="url(#domeG)"></circle>
+<circle cx="200" cy="200" r="170" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="6"></circle>
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="8">
+<text transform="rotate({{s.rot}} 200 200)" x="356" y="205" text-anchor="end" fill="#FFFFFF" stroke="rgba(30,20,15,.45)" stroke-width="3" paint-order="stroke" font-family="DM Sans, sans-serif" font-weight="700" font-size="{{s.fs}}">{{s.label}}</text>
+</sc-for>
+<circle cx="200" cy="204" r="50" fill="rgba(43,37,34,.25)"></circle>
+<circle cx="200" cy="200" r="48" fill="url(#hubG)" stroke="#FFFFFF" stroke-width="3"></circle>
+<image href="3479379804.png" x="160" y="181" width="80" height="36"></image>
 </svg>
+</div>
+<div class="yeti {{yetiClass}}" style="position: absolute; left: 0; bottom: -4%; width: 40%; z-index: 4">
+<sc-if value="{{spinning}}" hint-placeholder-val="{{ false }}">
+<div class="grr" aria-hidden="true" style="position: absolute; left: 8%; top: -22%; background: #FFFFFF; border: 3px solid #2B2522; border-radius: 22px; padding: 8px 14px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(16px, 2vw, 22px); color: #2B2522; box-shadow: 0 5px 0 #2B2522; white-space: nowrap">GRRRR !</div>
+</sc-if>
+<svg class="yeti-svg" viewBox="0 0 330 390" role="img" aria-label="Yéti, la mascotte d'ONFÉKOI?" style="width: 100%; height: auto; display: block; overflow: visible">
+<defs>
+<radialGradient id="yFur" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".6" stop-color="#F1ECE3"></stop><stop offset="1" stop-color="#D6CEC1"></stop></radialGradient>
+<radialGradient id="yBlue" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#AFC6EE"></stop><stop offset=".55" stop-color="#7F9FD8"></stop><stop offset="1" stop-color="#5675B4"></stop></radialGradient>
+<clipPath id="yBand"><path d="M76 184 Q160 222 246 184 L250 212 Q160 250 72 212 Z"></path></clipPath>
+<clipPath id="yTail"><path d="M186 206 L222 202 L232 300 L196 306 Z"></path></clipPath>
+</defs>
+<g class="yeti-body">
+<ellipse cx="160" cy="382" rx="110" ry="8" fill="rgba(43,37,34,.18)"></ellipse>
+<g fill="#7F9FD8"><ellipse cx="118" cy="362" rx="34" ry="18" fill="url(#yBlue)"></ellipse><ellipse cx="204" cy="362" rx="34" ry="18" fill="url(#yBlue)"></ellipse>
+<circle cx="96" cy="370" r="9" fill="#6B8BC8"></circle><circle cx="114" cy="374" r="9" fill="#6B8BC8"></circle><circle cx="132" cy="372" r="9" fill="#6B8BC8"></circle>
+<circle cx="190" cy="372" r="9" fill="#6B8BC8"></circle><circle cx="208" cy="374" r="9" fill="#6B8BC8"></circle><circle cx="226" cy="370" r="9" fill="#6B8BC8"></circle></g>
+<g fill="url(#yFur)" stroke="#CFC6B8" stroke-width="1.5"><circle cx="73.5" cy="158.8" r="20"></circle><circle cx="69.3" cy="142.9" r="20"></circle><circle cx="68.0" cy="126.5" r="20"></circle><circle cx="69.8" cy="110.2" r="20"></circle><circle cx="74.6" cy="94.4" r="20"></circle><circle cx="82.3" cy="79.8" r="20"></circle><circle cx="92.6" cy="66.8" r="20"></circle><circle cx="105.1" cy="55.8" r="20"></circle><circle cx="119.4" cy="47.2" r="20"></circle><circle cx="135.1" cy="41.4" r="20"></circle><circle cx="151.6" cy="38.4" r="20"></circle><circle cx="168.4" cy="38.4" r="20"></circle><circle cx="184.9" cy="41.4" r="20"></circle><circle cx="200.6" cy="47.2" r="20"></circle><circle cx="214.9" cy="55.8" r="20"></circle><circle cx="227.4" cy="66.8" r="20"></circle><circle cx="237.7" cy="79.8" r="20"></circle><circle cx="245.4" cy="94.4" r="20"></circle><circle cx="250.2" cy="110.2" r="20"></circle><circle cx="252.0" cy="126.5" r="20"></circle><circle cx="250.7" cy="142.9" r="20"></circle><circle cx="246.5" cy="158.8" r="20"></circle><circle cx="235.8" cy="164.2" r="22"></circle><circle cx="249.9" cy="177.5" r="22"></circle><circle cx="261.5" cy="192.8" r="22"></circle><circle cx="270.1" cy="209.8" r="22"></circle><circle cx="275.7" cy="227.9" r="22"></circle><circle cx="277.9" cy="246.6" r="22"></circle><circle cx="276.9" cy="265.5" r="22"></circle><circle cx="272.5" cy="283.8" r="22"></circle><circle cx="264.9" cy="301.3" r="22"></circle><circle cx="254.4" cy="317.2" r="22"></circle><circle cx="241.1" cy="331.3" r="22"></circle><circle cx="225.6" cy="343.1" r="22"></circle><circle cx="208.3" cy="352.2" r="22"></circle><circle cx="189.5" cy="358.4" r="22"></circle><circle cx="169.9" cy="361.6" r="22"></circle><circle cx="150.1" cy="361.6" r="22"></circle><circle cx="130.5" cy="358.4" r="22"></circle><circle cx="111.7" cy="352.2" r="22"></circle><circle cx="94.4" cy="343.1" r="22"></circle><circle cx="78.9" cy="331.3" r="22"></circle><circle cx="65.6" cy="317.2" r="22"></circle><circle cx="55.1" cy="301.3" r="22"></circle><circle cx="47.5" cy="283.8" r="22"></circle><circle cx="43.1" cy="265.5" r="22"></circle><circle cx="42.1" cy="246.6" r="22"></circle><circle cx="44.3" cy="227.9" r="22"></circle><circle cx="49.9" cy="209.8" r="22"></circle><circle cx="58.5" cy="192.8" r="22"></circle><circle cx="70.1" cy="177.5" r="22"></circle><circle cx="84.2" cy="164.2" r="22"></circle><ellipse cx="160" cy="250" rx="118" ry="112"></ellipse><ellipse cx="160" cy="128" rx="92" ry="90"></ellipse></g>
+<g fill="url(#yFur)"><ellipse cx="160" cy="250" rx="114" ry="108"></ellipse><ellipse cx="160" cy="128" rx="88" ry="86"></ellipse><ellipse cx="160" cy="185" rx="104" ry="60"></ellipse></g>
+<g fill="none" stroke="#DCD4C7" stroke-width="2.5" stroke-linecap="round"><path d="M112 270 q10 -12 20 0"></path><path d="M150 300 q10 -12 20 0"></path><path d="M190 262 q10 -12 20 0"></path><path d="M128 330 q10 -12 20 0"></path><path d="M180 322 q10 -12 20 0"></path><path d="M120 60 q8 -10 16 0"></path><path d="M176 52 q8 -10 16 0"></path></g>
+<g class="yeti-armL"><path d="M70 210 C 40 230, 34 272, 44 300 L 74 298 C 72 270, 82 244, 96 230 Z" fill="url(#yFur)" stroke="#CFC6B8" stroke-width="1.5"></path>
+<ellipse cx="58" cy="306" rx="22" ry="17" fill="url(#yBlue)"></ellipse><circle cx="44" cy="314" r="7" fill="#6B8BC8"></circle><circle cx="58" cy="319" r="7" fill="#6B8BC8"></circle><circle cx="72" cy="315" r="7" fill="#6B8BC8"></circle></g>
+<ellipse cx="160" cy="132" rx="64" ry="57" fill="url(#yBlue)"></ellipse>
+<ellipse cx="146" cy="104" rx="26" ry="10" fill="#FFFFFF" opacity=".25"></ellipse>
+<g class="yeti-eyes"><ellipse cx="136" cy="122" rx="15" ry="17" fill="#FFFFFF"></ellipse><ellipse cx="184" cy="122" rx="15" ry="17" fill="#FFFFFF"></ellipse>
+<circle cx="139" cy="125" r="8" fill="#1F2A44"></circle><circle cx="181" cy="125" r="8" fill="#1F2A44"></circle><circle cx="142" cy="121" r="3" fill="#FFFFFF"></circle><circle cx="184" cy="121" r="3" fill="#FFFFFF"></circle></g>
+<path class="yeti-brows" d="M122 100 q14 -8 28 -1 M170 99 q14 -7 28 1" fill="none" stroke="#2F4A86" stroke-width="4" stroke-linecap="round"></path>
+<ellipse cx="160" cy="143" rx="10" ry="7" fill="#2F4A86"></ellipse><ellipse cx="157" cy="141" rx="3.5" ry="2" fill="#FFFFFF" opacity=".5"></ellipse>
+<path class="yeti-mouth" d="M138 156 Q160 172 184 154" fill="none" stroke="#2F4A86" stroke-width="4" stroke-linecap="round"></path>
+<path d="M166 160 l9 -2 l-2 10 z" fill="#FFFFFF" stroke="#C9D3E6" stroke-width="1"></path>
+<g clip-path="url(#yBand)"><rect x="60" y="170" width="200" height="90" fill="#F0EEE9"></rect>
+<sc-for list="{{band}}" as="b" hint-placeholder-count="12"><rect x="{{b.x}}" y="170" width="16" height="90" fill="{{b.c}}"></rect></sc-for></g>
+<path d="M76 184 Q160 222 246 184 L250 212 Q160 250 72 212 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"></path>
+<path d="M90 194 Q160 226 232 194" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".35" stroke-linecap="round"></path>
+<g clip-path="url(#yTail)"><rect x="180" y="196" width="60" height="120" fill="#F0EEE9"></rect>
+<sc-for list="{{tail}}" as="t" hint-placeholder-count="7"><rect x="180" y="{{t.y}}" width="60" height="16" fill="{{t.c}}"></rect></sc-for></g>
+<path d="M186 206 L222 202 L232 300 L196 306 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"></path>
+<g stroke="{{fringe}}" stroke-width="4" stroke-linecap="round"><path d="M200 306 l-2 14"></path><path d="M210 305 l0 14"></path><path d="M220 303 l2 14"></path><path d="M229 301 l3 13"></path></g>
+</g>
+<g class="yeti-armR"><path d="M240 196 C 268 188, 292 176, 310 160 L 324 182 C 306 200, 280 216, 252 226 Z" fill="url(#yFur)" stroke="#CFC6B8" stroke-width="1.5"></path>
+<ellipse cx="320" cy="168" rx="17" ry="20" fill="url(#yBlue)"></ellipse><circle cx="330" cy="156" r="6.5" fill="#6B8BC8"></circle><circle cx="334" cy="168" r="6.5" fill="#6B8BC8"></circle><circle cx="331" cy="180" r="6.5" fill="#6B8BC8"></circle></g>
+</svg>
+</div>
+</div>
+<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" aria-live="polite">{{srStatus}}</p>
 </div>
 </div>
 </div>
@@ -173,7 +259,8 @@ Accessibilité</button>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { a11yOpen: false, big: false, hc: false, still: false, theme: 'Tous', rot: 0, spinning: false, open: false, resId: null };
+    this.state = { a11yOpen: false, big: false, hc: false, still: false, theme: 'Tous', rot: 0, spinning: false, open: false, resId: null, sound: true };
+    this.seed = Math.random();
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.state.open) this.closePopup(); });
   }
   closePopup() { this.setState({ open: false }); setTimeout(() => { const b = document.querySelector('[data-spin]'); if (b) b.focus(); }, 30); }
@@ -188,7 +275,9 @@ class Component extends DCLogic {
 
     const ALL = (window.OFK_EVENTS || []).filter(e => e.available && e.end >= '2026-12-16')
       .map(e => ({ ...e, color: C[e.theme], icon: ICON[e.theme], href: 'evenement.html?id=' + e.id }));
-    const list = ALL.filter(e => st.theme === 'Tous' || e.theme === st.theme);
+    const pool = ALL.filter(e => st.theme === 'Tous' || e.theme === st.theme);
+    const h = s => { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) % 9973; return (x / 9973 + this.seed) % 1; };
+    const list = pool.length > 12 ? pool.slice().sort((a, b) => h(a.id) - h(b.id)).slice(0, 12).sort((a, b) => a.theme < b.theme ? -1 : 1) : pool;
     const n = list.length;
     const filters = ['Tous', 'Cinéma', 'Concerts', 'Théâtre', 'Expos', 'Livres', 'Jeux vidéo'].map(l => ({
       label: l, color: l === 'Tous' ? '#2B2522' : C[l], pressed: String(st.theme === l),
@@ -197,13 +286,34 @@ class Component extends DCLogic {
     }));
     const pt = (deg, r) => { const a = deg * Math.PI / 180; return (200 + r * Math.sin(a)).toFixed(2) + ' ' + (200 - r * Math.cos(a)).toFixed(2); };
     const seg = n ? 360 / n : 360;
-    const short = t => t.length > 16 ? t.slice(0, 15).trim() + '…' : t;
+    const short = t => t.length > 15 ? t.slice(0, 14).trim() + '…' : t;
     const segs = n > 1 ? list.map((e, i) => {
       const a0 = i * seg, a1 = (i + 1) * seg;
       return { d: 'M200 200 L' + pt(a0, 186) + ' A186 186 0 ' + (seg > 180 ? 1 : 0) + ' 1 ' + pt(a1, 186) + ' Z',
         color: e.color, rot: (a0 + a1) / 2 - 90, label: short(e.title), fs: n > 8 ? 13 : 15 };
     }) : (n === 1 ? [{ d: 'M200 200', color: list[0].color, rot: -90, label: short(list[0].title), fs: 15 }] : []);
     const reduce = st.still || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const growl = dur => {
+      try {
+        const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+        const ctx = this.ctx || (this.ctx = new A()); const t0 = ctx.currentTime;
+        const out = ctx.createGain(); out.gain.setValueAtTime(0.0001, t0); out.gain.exponentialRampToValueAtTime(0.5, t0 + 0.08);
+        out.gain.setValueAtTime(0.5, t0 + dur - 0.3); out.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = 6; lp.connect(out); out.connect(ctx.destination);
+        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(95, t0); o.frequency.linearRampToValueAtTime(70, t0 + dur);
+        const trem = ctx.createGain(); trem.gain.value = 0.6; const lfo = ctx.createOscillator(); lfo.frequency.value = 28; const lg = ctx.createGain(); lg.gain.value = 0.4;
+        lfo.connect(lg); lg.connect(trem.gain); o.connect(trem); trem.connect(lp);
+        const len = Math.floor(ctx.sampleRate * dur); const buf = ctx.createBuffer(1, len, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const nz = ctx.createBufferSource(); nz.buffer = buf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 380; bp.Q.value = 1.2; const ng = ctx.createGain(); ng.gain.value = 0.35;
+        nz.connect(bp); bp.connect(ng); ng.connect(trem);
+        [o, lfo, nz].forEach(n => { n.start(t0); n.stop(t0 + dur + 0.05); });
+      } catch (e) {}
+    };
+    const cols = [...new Set(list.map(e => e.color))];
+    const sc = cols.length > 1 ? cols : (cols.length ? [cols[0], '#F0EEE9'] : ['#CF1D29', '#253D62']);
+    const band = Array.from({ length: 13 }, (_, i) => ({ x: 60 + i * 16, c: sc[i % sc.length] }));
+    const tail = Array.from({ length: 8 }, (_, i) => ({ y: 196 + i * 16, c: sc[(i + 1) % sc.length] }));
+    const bulbs = Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return { x: (200 + 185 * Math.sin(a)).toFixed(1), y: (200 - 185 * Math.cos(a)).toFixed(1) }; });
     const spin = () => {
       if (st.spinning || !n) return;
       const k = Math.floor(Math.random() * n);
@@ -211,6 +321,7 @@ class Component extends DCLogic {
       const cur = st.rot;
       const target = cur + (reduce ? 0 : 360 * 6) + ((((-center - cur) % 360) + 360) % 360);
       this.setState({ rot: target, spinning: true, open: false });
+      if (st.sound) growl(reduce ? 0.8 : 1.6);
       setTimeout(() => {
         this.setState({ spinning: false, open: true, resId: list[k].id });
         setTimeout(() => { const d = document.getElementById('tz-dialog'); if (d) d.focus(); }, 30);
@@ -218,6 +329,9 @@ class Component extends DCLogic {
     };
     const res = ALL.find(e => e.id === st.resId) || ALL[0] || {};
     const page = {
+      band, tail, bulbs, fringe: sc[0], spinning: st.spinning, yetiClass: st.spinning ? 'spinning' : 'idle',
+      srStatus: st.spinning ? 'Le yéti fait tourner la roue…' : '',
+      toggleSound: () => this.setState({ sound: !st.sound }), soundPressed: String(!st.sound), soundLabel: st.sound ? 'Couper le son' : 'Activer le son',
       filters, segs, single: n === 1, singleColor: n === 1 ? list[0].color : '#2B2522',
       rot: st.rot, transition: reduce ? 'none' : 'transform 4.2s cubic-bezier(.17,.67,.12,1)',
       wheelLabel: n ? 'Roue de ' + n + ' sorties' + (st.theme === 'Tous' ? '' : ' ' + st.theme) : 'Roue vide',
