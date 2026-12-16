@@ -1,0 +1,10 @@
+/* Ajustements responsive du site ONFÉKOI? */
+html:not(.ready) body{background:#F0EEE9}
+@media (min-width: 1100px){ .hdr > div{gap:10px 14px !important;flex-wrap:nowrap !important} .hdr nav{flex-wrap:nowrap !important} .hdr a,.hdr button{white-space:nowrap} }
+@media (max-width: 820px){
+  .hdr{position:relative !important;top:0 !important}
+  .hdr > div{border-radius:28px !important;padding:14px !important;justify-content:flex-start}
+  .hdr nav{flex-basis:100% !important}
+  [style*="height: 507px"]{width:100% !important;height:auto !important;aspect-ratio:607/507;flex:0 0 auto !important}
+  h1{overflow-wrap:anywhere}
+}

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ONFÉKOI? – Accueil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ONFÉKOI? rassemble tous les événements culturels d'Angers (cinéma, concerts, théâtre, expos, livres, jeux vidéo) et te prépare une sélection gratuite selon tes goûts.">
+<link rel="icon" href="img/favicon.png">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="site.css">
+<script src="dc-lite.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F0EEE9}
+a{color:#2B2522}a:hover{color:#CF1D29}
+button,input,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #CF1D29;outline-offset:3px}
+.hdr a:focus-visible,.hdr button:focus-visible{outline-color:#FFD166}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:#2B2522;color:#FFFFFF;padding:12px 18px;border-radius:12px;font:700 16px 'DM Sans',sans-serif}.skip:focus{top:12px;color:#FFFFFF}
+.hc .lava{display:none}.hc{background:#FFFFFF !important}
+.hc [style*="color: #6B625C"],.hc [style*="color: #4A423D"]{color:#1C1714 !important}
+.hc .poster .tint{opacity:0}.hc .poster img{filter:none}
+.still .lava,.still .track{animation:none !important}
+@keyframes lava1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(18vw,38vh) scale(1.35)}100%{transform:translate(0,0) scale(1)}}
+@keyframes lava2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-22vw,-30vh) scale(.8)}100%{transform:translate(0,0) scale(1.1)}}
+@keyframes lava3{0%{transform:translate(0,0) scale(.9)}50%{transform:translate(-12vw,42vh) scale(1.25)}100%{transform:translate(0,0) scale(.9)}}
+.lava{position:fixed;border-radius:50%;filter:blur(56px);opacity:.78;pointer-events:none;animation:lava1 26s ease-in-out infinite}
+.lava.b{animation-name:lava2;animation-duration:32s}.lava.c{animation-name:lava3;animation-duration:38s}
+.poster img{filter:grayscale(1) contrast(1.05);transition:filter .45s ease,transform .6s ease}
+.poster .tint{transition:opacity .45s ease}
+.ev:hover .poster img,.ev:focus-within .poster img{filter:none;transform:scale(1.04)}.ev:hover .poster .tint,.ev:focus-within .poster .tint{opacity:0}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.track{animation:defile 40s linear infinite}.marquee:hover .track{animation-play-state:paused}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(45deg)}
+@media (prefers-reduced-motion: reduce){.lava,.track{animation:none}.poster img,.poster .tint{transition:none}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="background: #F0EEE9; color: #2B2522; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; position: relative; isolation: isolate; zoom: {{zoom}}">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; overflow: hidden">
+<div class="lava" style="width: 46vw; height: 46vw; left: -10vw; top: 2%; background: #F48FA3"></div>
+<div class="lava b" style="width: 40vw; height: 40vw; right: -8vw; top: 12%; background: #EE5A45"></div>
+<div class="lava c" style="width: 38vw; height: 38vw; left: 30vw; top: 30%; background: #A98BDB"></div>
+<div class="lava" style="width: 42vw; height: 42vw; right: 0; top: 52%; background: #F7A86B; animation-duration: 34s"></div>
+<div class="lava b" style="width: 36vw; height: 36vw; left: -6vw; top: 70%; background: #F2A7B4; animation-duration: 30s"></div>
+<div class="lava c" style="width: 34vw; height: 34vw; left: 40vw; top: 86%; background: #7F9FDA; animation-duration: 36s"></div>
+</div>
+
+<!-- EN-TÊTE -->
+<header class="hdr" style="position: sticky; top: 14px; z-index: 5; padding: 14px 16px 0">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 10px 14px 10px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; border-radius: 999px; background: #2B2522; color: #F0EEE9; box-shadow: 0 8px 22px rgba(43,37,34,.25)">
+<a href="#top" aria-label="ONFÉKOI? accueil" style="display: flex"><img src="img/3479379804.png" alt="ONFÉKOI?" style="height: 46px; width: auto"></a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 0 6px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; flex: 1 1 auto">
+<a href="agenda.html" style="text-decoration: none; color: #F0EEE9; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px">Agenda</a>
+<a href="#themes" style="text-decoration: none; color: #F0EEE9; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px">Thèmes</a>
+<a href="abonnements.html" style="text-decoration: none; color: #F0EEE9; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px">Abonnements</a>
+<a href="mag.html" style="text-decoration: none; color: #F0EEE9; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px">Le mag</a>
+<a href="contact.html" style="text-decoration: none; color: #F0EEE9; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px">Contact</a>
+</nav>
+<button type="button" aria-label="Changer de ville, ville actuelle : Angers" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #F0EEE9; border-radius: 999px; background: transparent; color: #F0EEE9; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+Angers</button>
+<button type="button" onClick="{{toggleA11y}}" aria-expanded="{{a11yOpen}}" aria-controls="a11y" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #F0EEE9; border-radius: 999px; background: transparent; color: #F0EEE9; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"></circle><path d="M4 8.5l8 1.5 8-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6"></path></svg>
+Accessibilité</button>
+<a href="inscription.html" style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 6px; color: #F0EEE9">Se connecter</a>
+<a href="inscription.html" style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 20px; border-radius: 999px; background: #CF1D29; color: #FFFFFF">Créer mon compte</a>
+</div>
+<sc-if value="{{a11yOpen}}" hint-placeholder-val="{{ false }}">
+<div id="a11y" role="group" aria-label="Options d'accessibilité" style="max-width: 1240px; margin: 10px auto 0; padding: 16px 20px; box-sizing: border-box; background: #FFFFFF; color: #2B2522; border: 2px solid #2B2522; border-radius: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; box-shadow: 0 8px 22px rgba(43,37,34,.2)">
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; margin-right: 6px">Confort de lecture :</span>
+<sc-for list="{{a11yOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.toggle}}" aria-pressed="{{o.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2B2522; background: {{o.bg}}; color: {{o.fg}}; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</header>
+
+<main id="contenu" tabindex="-1" style="flex: 1 0 auto">
+<!-- HERO -->
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 16px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #6B625C">Cinéma · Concerts · Théâtre · Expos · Livres · Jeux vidéo</p>
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 62px); line-height: 1.04; letter-spacing: -.01em">Nous trouvons le meilleur événement culturel près de chez vous !</h1>
+<p style="margin: 20px 0 0; font-size: 19px; max-width: 34em; color: #4A423D">Dis-nous ce que tu aimes et où tu vis : on rassemble tous les événements du mois au même endroit et on te prépare une sélection rien que pour toi. C'est gratuit.</p>
+<form role="search" style="margin-top: 32px; background: #FFFFFF; border: 1.5px solid #2B2522; border-radius: 20px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; box-shadow: 0 6px 0 #2B2522">
+<label style="flex: 1 1 150px; display: flex; flex-direction: column; padding: 6px 12px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #5A514B">Où ?
+<input type="text" value="Angers" autocomplete="address-level2" style="border: 0; padding: 2px 0; font-family: Inter, sans-serif; font-size: 16px; color: #2B2522; background: transparent; outline-offset: 4px"></label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; padding: 6px 12px; border-left: 1px solid #DCD7CE; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #5A514B">Quand ?
+<select style="border: 0; padding: 2px 0; font-family: Inter, sans-serif; font-size: 16px; color: #2B2522; background: transparent"><option>Ce weekend</option><option>Janvier 2027</option><option>Février 2027</option></select></label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; padding: 6px 12px; border-left: 1px solid #DCD7CE; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #5A514B">Quoi ?
+<select style="border: 0; padding: 2px 0; font-family: Inter, sans-serif; font-size: 16px; color: #2B2522; background: transparent"><option>Tous les thèmes</option><option>Cinéma</option><option>Concerts</option><option>Théâtre</option><option>Expos</option><option>Livres</option><option>Jeux vidéo</option></select></label>
+<div style="flex: 1 1 100%; height: 1px; background: #E4DED5"></div>
+<label style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; padding: 4px 12px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #5A514B">
+<span style="display: flex; justify-content: space-between; gap: 10px">Budget max ?<b style="font-size: 15px; color: #CF1D29">{{budgetLabel}}</b></span>
+<input type="range" min="0" max="50" step="5" value="{{budget}}" onChange="{{setBudget}}" aria-valuetext="{{budgetLabel}}" style="width: 100%; accent-color: #CF1D29; cursor: pointer; margin: 6px 0 0">
+<span style="display: flex; justify-content: space-between; font-family: Inter, sans-serif; font-weight: 500; font-size: 12px; color: #5A514B"><span>Gratuit</span><span>50 € et +</span></span>
+</label>
+<button type="button" style="flex: 0 0 auto; align-self: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 14px; background: #CF1D29; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Rechercher</button>
+</form>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 15px">
+<a href="inscription.html" style="font-family: 'DM Sans', sans-serif; font-weight: 700">Créer mon compte gratuit</a>
+<span style="color: #6B625C">Déjà 1 240 sorties répertoriées à Angers ce mois-ci</span>
+</div>
+</div>
+
+<!-- Collage scrapbooking -->
+<div style="flex: 1 1 420px; min-width: 0; position: relative; height: 507px; width: 607px">
+<figure style="margin: 0; position: absolute; left: 2%; top: 10px; width: 50%; background: #FFFFFF; padding: 10px 10px 34px; box-shadow: 0 12px 26px rgba(43,37,34,.22); transform: rotate(-5deg)">
+<img src="img/f411f1a2dc.jpg" alt="Concert au Chabada, Angers" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="position: absolute; left: 12px; bottom: 8px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px">Le Chabada</figcaption><div aria-hidden="true" style="position: absolute; left: 50%; top: -14px; width: 92px; height: 26px; margin-left: -46px; background: rgba(207,29,41,.55); transform: rotate(-8deg); box-shadow: 0 1px 2px rgba(0,0,0,.08)"></div></figure>
+<figure style="margin: 0; position: absolute; right: 0; top: 24px; width: 40%; background: #FFFFFF; padding: 10px 10px 34px; box-shadow: 0 12px 26px rgba(43,37,34,.22); transform: rotate(5deg)">
+<img src="img/5010b4ec61.jpg" alt="Grand Théâtre d'Angers" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover">
+<figcaption style="position: absolute; left: 12px; bottom: 8px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px">Grand Théâtre</figcaption><div aria-hidden="true" style="position: absolute; left: 50%; top: -14px; width: 92px; height: 26px; margin-left: -46px; background: rgba(97,77,142,.55); transform: rotate(10deg); box-shadow: 0 1px 2px rgba(0,0,0,.08)"></div></figure>
+<figure style="margin: 0; position: absolute; left: 6%; bottom: 0; width: 54%; background: #FFFFFF; padding: 10px 10px 34px; box-shadow: 0 12px 26px rgba(43,37,34,.22); transform: rotate(2deg)">
+<img src="img/45a3230778.jpg" alt="Tapisserie de l'Apocalypse, château d'Angers" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+<figcaption style="position: absolute; left: 12px; bottom: 8px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px">Château d'Angers</figcaption><div aria-hidden="true" style="position: absolute; left: 170.69px; top: -12px; width: 92px; height: 26px; margin-left: -46px; background: rgba(1,150,117,.5); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,.08)"></div></figure>
+<div style="position: absolute; right: 2%; bottom: 0; width: 26%; transform: rotate(-7deg)">
+<img src="img/310979a274.jpg" alt="Affiche Aristide Bruant" style="display: block; width: 100%; box-shadow: 0 12px 26px rgba(43,37,34,.25); border: 6px solid #FFFFFF">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -14px; width: 92px; height: 26px; margin-left: -46px; background: rgba(37,61,98,.5); transform: rotate(-12deg); box-shadow: 0 1px 2px rgba(0,0,0,.08)"></div>
+</div>
+
+
+
+
+
+
+
+</div>
+</section>
+
+<!-- THÈMES -->
+<section id="themes">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Choisis ton univers</h2>
+<p style="margin: 10px 0 0; color: #4A423D; max-width: 40em">Six thèmes pour tout trouver : les grandes sorties comme les pépites du coin.</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="6">
+<a href="#agenda" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 16px 18px; border-radius: 22px; background: #FFFFFF; border: 1.5px solid #E4DED5; text-decoration: none; text-align: center; box-shadow: 0 6px 18px rgba(43,37,34,.06)">
+<img src="{{t.icon}}" alt="" style="width: 92px; height: 92px; object-fit: contain">
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 19px; color: #2B2522">{{t.name}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4A423D">{{t.count}}
+<span style="width: 26px; height: 26px; border-radius: 50%; background: {{t.color}}; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Ce weekend à Angers</h2>
+<p style="margin: 10px 0 0; color: #4A423D">Du vendredi 18 au dimanche 20 décembre. Passe la souris sur une affiche pour la voir en couleurs.</p>
+</div>
+<a href="agenda.html" style="font-family: 'DM Sans', sans-serif; font-weight: 700">Voir tout l'agenda du mois</a>
+</div>
+<div role="group" aria-label="Filtrer par thème" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="7">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2B2522; background: {{f.bg}}; color: {{f.fg}}; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{f.color}}; border: 1.5px solid #FFFFFF"></span>{{f.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="6">
+<article class="ev" style="background: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 22px rgba(43,37,34,.10)">
+<div class="poster" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: {{e.color}}">
+<img src="{{e.poster}}" alt="Affiche : {{e.title}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<div class="tint" style="position: absolute; inset: 0; background: {{e.color}}; opacity: .62; mix-blend-mode: multiply"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; padding: 16px 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; color: #FFFFFF; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,0))">
+<div style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 30px; line-height: 1">{{e.day}}<span style="display: block; font-size: 15px; font-weight: 700; margin-top: 6px">{{e.when}}</span></div>
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; background: #FFFFFF; color: #2B2522; border-radius: 999px; padding: 4px 12px; white-space: nowrap">{{e.theme}}</span>
+</div>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; border-top: 6px solid {{e.color}}">
+<h3 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2"><a href="evenement.html" style="text-decoration: none">{{e.title}}</a></h3>
+<p style="margin: 0; font-size: 15px; color: #4A423D">{{e.desc}}</p>
+<p style="margin: auto 0 0; padding-top: 10px; border-top: 1px solid #DCD7CE; font-size: 14px; display: flex; justify-content: space-between; gap: 10px"><span>{{e.place}}</span><b style="font-family: 'DM Sans', sans-serif">{{e.price}}</b></p>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section id="inscription" style="background: #2B2522; color: #F0EEE9">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Ta sélection perso en 3 étapes</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="border: 1.5px solid #5A514B; border-radius: 20px; padding: 24px">
+<span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 44px; color: #FF6B74; line-height: 1">1</span>
+<h3 style="margin: 14px 0 6px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 21px">Crée ton compte</h3>
+<p style="margin: 0; color: #D6CFC6">Une adresse mail, un mot de passe. Ça prend une minute.</p>
+</div>
+<div style="border: 1.5px solid #5A514B; border-radius: 20px; padding: 24px">
+<span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 44px; color: #FF6B74; line-height: 1">2</span>
+<h3 style="margin: 14px 0 6px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 21px">Indique tes goûts et ta ville</h3>
+<p style="margin: 0; color: #D6CFC6">Coche les thèmes qui te parlent et le rayon autour de chez toi.</p>
+</div>
+<div style="border: 1.5px solid #5A514B; border-radius: 20px; padding: 24px">
+<span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 44px; color: #FF6B74; line-height: 1">3</span>
+<h3 style="margin: 14px 0 6px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 21px">Reçois ta sélection</h3>
+<p style="margin: 0; color: #D6CFC6">Chaque mois, les sorties faites pour toi, gratuitement, sur ton espace.</p>
+</div>
+</div>
+<a href="inscription.html" style="margin-top: 32px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #CF1D29; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; text-decoration: none">Je crée mon compte gratuit</a>
+</div>
+</section>
+
+<!-- ABONNEMENTS -->
+<section id="abonnements" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Va plus loin avec nos abonnements</h2>
+<p style="margin: 10px 0 0; color: #4A423D; max-width: 44em">Chaque 20 du mois, le programme du mois suivant : actu culturelle, recommandations, interviews, anecdotes et codes de réduction chez nos partenaires.</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; align-items: stretch">
+
+<div style="background: #FFFFFF; border: 1.5px solid #DCD7CE; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 22px">Sélection perso</h3>
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">0 €</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<li>Tous les événements de ta ville</li><li>Ta sélection selon tes goûts</li><li>Agenda par mois et par thème</li></ul>
+<a href="inscription.html" style="margin-top: auto; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 1.5px solid #2B2522; font-family: 'DM Sans', sans-serif; font-weight: 700; text-decoration: none">Créer mon compte</a>
+</div>
+
+<div style="background: #FFFFFF; border: 2.5px solid #CF1D29; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; position: relative">
+<span style="position: absolute; top: -14px; left: 24px; background: #CF1D29; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px">Le plus choisi</span>
+<h3 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 22px">Newsletter</h3>
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">4,99 €<span style="font-size: 16px; font-weight: 600"> / mois</span></p>
+<p style="margin: 0; font-size: 14px; color: #4A423D"><b>2,99 €</b> pour les étudiants</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<li>Reçue le 20 pour le mois suivant</li><li>Actu, recos, interviews, anecdotes</li><li>Codes de réduction partenaires</li><li>Archives dans ton espace</li></ul>
+<a href="inscription.html" style="margin-top: auto; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #CF1D29; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-weight: 700; text-decoration: none">Je m'abonne</a>
+</div>
+
+<div style="background: #FFFFFF; border: 1.5px solid #DCD7CE; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 22px">Journal papier</h3>
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">10,99 €<span style="font-size: 16px; font-weight: 600"> / mois</span></p>
+<p style="margin: 0; font-size: 14px; color: #4A423D"><b>5,99 €</b> pour les étudiants</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<li>Le contenu de la newsletter, imprimé</li><li>Livré chez toi chaque mois</li><li>Codes de réduction partenaires</li></ul>
+<a href="inscription.html" style="margin-top: auto; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 1.5px solid #2B2522; font-family: 'DM Sans', sans-serif; font-weight: 700; text-decoration: none">Je m'abonne</a>
+</div>
+</div>
+</section>
+
+<!-- PARTENAIRES -->
+<section aria-labelledby="part-t" style="padding: 8px 0 64px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="part-t" style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(24px, 2.6vw, 32px)">Nos partenaires à Angers</h2>
+<span style="display: flex; gap: 16px; align-items: center"><button type="button" onClick="{{toggleStill}}" aria-pressed="{{stillPressed}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2B2522; background: #FFFFFF; color: #2B2522; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">{{stillLabel}}</button><a href="#" style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px">Devenir partenaire</a></span>
+</div>
+<div class="marquee" style="overflow: hidden; background: #FFFFFF; border-top: 1.5px solid #2B2522; border-bottom: 1.5px solid #2B2522; padding: 22px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
+<div class="track" style="display: flex; width: max-content; gap: 18px">
+<sc-for list="{{partners}}" as="p" hint-placeholder-count="18">
+<div aria-hidden="{{p.dup}}" style="flex: none; height: 84px; width: 190px; padding: 12px 22px; box-sizing: border-box; border-radius: 16px; background: {{p.bg}}; border: 1.5px solid #E4DED5; display: flex; align-items: center; justify-content: center">
+<img src="{{p.logo}}" alt="{{p.alt}}" style="max-width: 100%; max-height: {{p.h}}; object-fit: contain">
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- LE MAG -->
+<section id="mag">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Le mag : les coulisses de la culture à Angers</h2>
+<p style="margin: 12px 0 0; color: #4A423D">Rencontres avec les artistes, visites en coulisses et explications des événements à venir. Retrouve aussi nos vidéos sur Instagram et TikTok.</p>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2B2522; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; text-decoration: none">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>Instagram</a>
+<a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2B2522; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; text-decoration: none">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.8 2.4 4.5 5 4.8"></path></svg>TikTok</a>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<a href="article.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; padding: 12px; border-radius: 30px; background: radial-gradient(120% 160% at 30% 0%, #E0426B 0%, #8E1838 100%); box-shadow: inset 0 4px 8px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.35), 0 12px 24px rgba(43,37,34,.22)">
+<img src="img/178d1964af.jpg" alt="Le Quai, au bord de la Maine" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 18px">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 45%; top: 3px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.55); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; right: 7%; top: 3px; width: 10px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); pointer-events: none"></div>
+</div>
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #BF264B">Théâtre · Backstage</span>
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Le Quai : une soirée en coulisses avant la première</span></a>
+<a href="article.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; padding: 12px; border-radius: 30px; background: radial-gradient(120% 160% at 30% 0%, #4A6FA8 0%, #152846 100%); box-shadow: inset 0 4px 8px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.35), 0 12px 24px rgba(43,37,34,.22)">
+<img src="img/b37e952608.jpg" alt="Chanteuse sur la scène du Chabada" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 18px">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 45%; top: 3px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.55); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; right: 7%; top: 3px; width: 10px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); pointer-events: none"></div>
+</div>
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #253D62">Concerts · Interview</span>
+<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Trois groupes angevins à suivre cet hiver</span></a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width: 920px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Questions fréquentes</h2>
+<p style="margin: 10px 0 0; color: #4A423D">Tout ce qu'il faut savoir avant de te lancer.</p>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px">
+<details style="background: #FFFFFF; border-radius: 16px; border: 1.5px solid #E4DED5">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 44px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px">C'est vraiment gratuit ?<span class="chev" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CF1D29; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; transition: transform .25s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; color: #4A423D; max-width: 60em">Oui. Créer ton compte et recevoir ta sélection perso ne coûte rien. Seuls la newsletter et le journal papier sont payants.</p>
+</details>
+<details style="background: #FFFFFF; border-radius: 16px; border: 1.5px solid #E4DED5">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 44px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px">Comment est faite ma sélection ?<span class="chev" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CF1D29; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; transition: transform .25s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; color: #4A423D; max-width: 60em">On croise les thèmes que tu as cochés, ta ville et le rayon choisi avec tous les événements du mois. Tu peux modifier tes goûts à tout moment.</p>
+</details>
+<details style="background: #FFFFFF; border-radius: 16px; border: 1.5px solid #E4DED5">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 44px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px">Quand est-ce que je reçois la newsletter ?<span class="chev" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CF1D29; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; transition: transform .25s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; color: #4A423D; max-width: 60em">Chaque 20 du mois, pour le programme du mois suivant. Elle reste aussi disponible dans les archives de ton espace.</p>
+</details>
+<details style="background: #FFFFFF; border-radius: 16px; border: 1.5px solid #E4DED5">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 44px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px">Comment profiter du tarif étudiant ?<span class="chev" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CF1D29; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; transition: transform .25s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; color: #4A423D; max-width: 60em">Ajoute ta carte étudiante en cours de validité dans ton espace. Le tarif s'applique dès sa vérification.</p>
+</details>
+<details style="background: #FFFFFF; border-radius: 16px; border: 1.5px solid #E4DED5">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 44px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px">Je peux arrêter mon abonnement quand je veux ?<span class="chev" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CF1D29; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; transition: transform .25s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; color: #4A423D; max-width: 60em">Oui, l'abonnement est sans engagement. Tu le résilies en un clic depuis ton espace.</p>
+</details>
+</div>
+</section>
+
+</main>
+
+<!-- PIED DE PAGE -->
+<footer style="background: #CF1D29; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-wrap: wrap; gap: 36px 56px">
+<div style="flex: 1 1 280px">
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1">ONFÉKOI?</p>
+<p style="margin: 10px 0 0; max-width: 26em">Tous les événements culturels près de chez toi, au même endroit.</p>
+<div style="margin-top: 18px; display: flex; gap: 12px">
+<a href="#" aria-label="ONFÉKOI? sur Instagram" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; color: #CF1D29; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 -4px 6px rgba(0,0,0,.15)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+<a href="#" aria-label="ONFÉKOI? sur TikTok" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; color: #CF1D29; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 -4px 6px rgba(0,0,0,.15)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.8 2.4 4.5 5 4.8"></path></svg></a>
+</div>
+</div>
+<nav aria-label="Liens du pied de page" style="flex: 2 1 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; font-size: 15px">
+<a href="agenda.html" style="color: #FFFFFF">Agenda</a><a href="abonnements.html" style="color: #FFFFFF">Abonnements</a><a href="contact.html" style="color: #FFFFFF">Contact</a>
+<a href="#themes" style="color: #FFFFFF">Thèmes</a><a href="#" style="color: #FFFFFF">Devenir partenaire</a><a href="#" style="color: #FFFFFF">Mentions légales</a>
+<a href="mag.html" style="color: #FFFFFF">Le mag</a><a href="#" style="color: #FFFFFF">Ajouter un événement</a><a href="#" style="color: #FFFFFF">Confidentialité</a>
+</nav>
+</div>
+<p style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 28px; font-size: 13px; border-top: 1px solid rgba(255,255,255,.35)">© 2027 ONFÉKOI? · Angers<br><span style="opacity: .85">Crédits images (Wikimedia Commons) : affiches de Toulouse-Lautrec, Mucha et Auzolle (domaine public) ; photos Simon Bonaventure (CC BY-SA 2.0), Chabe01 (CC BY-SA 4.0), Kimon Berlin (CC BY-SA 3.0), Mith (CC BY-SA 3.0), Rob Boudon (CC BY 2.0).</span></p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5890}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 'Tous', budget: 50, a11yOpen: false, big: false, hc: false, still: false }; }
+  renderVals() {
+    const POSTERS = { 'Concerts': 'img/310979a274.jpg', 'Cinéma': 'img/770ce851b1.jpg', 'Expos': 'img/b6d050b2a7.jpg', 'Théâtre': 'img/cf7b1ed3a9.jpg', 'Jeux vidéo': 'img/1310c4b33e.jpg', 'Livres': 'img/145567d0eb.jpg' };
+    const C = { 'Cinéma': '#CF1D29', 'Concerts': '#253D62', 'Théâtre': '#BF264B', 'Expos': '#614D8E', 'Livres': '#8A5F4C', 'Jeux vidéo': '#017A5F' };
+    const themes = [
+      { name: 'Cinéma', icon: 'img/4f06bc8e40.png', count: '86 séances' },
+      { name: 'Concerts', icon: 'img/5d6ea29923.png', count: '42 concerts' },
+      { name: 'Théâtre', icon: 'img/7855c69cc5.png', count: '31 pièces' },
+      { name: 'Expos', icon: 'img/0eaf236c82.png', count: '18 expos' },
+      { name: 'Livres', icon: 'img/b94846d2ad.png', count: '24 rencontres' },
+      { name: 'Jeux vidéo', icon: 'img/64c1b4c4fa.png', count: '9 événements' }
+    ].map(t => ({ ...t, color: C[t.name] }));
+    const all = [
+      { theme: 'Concerts', day: 'Ven. 18', when: '20 h 30', title: 'Soirée indie pop locale', desc: 'Trois groupes angevins sur la même scène pour lancer le weekend.', place: 'Le Chabada', price: '12 €' },
+      { theme: 'Cinéma', day: 'Sam. 19', when: '18 h 00', title: 'Avant-première et rencontre', desc: 'Projection suivie d’un échange avec l’équipe du film.', place: 'Cinéma Les 400 Coups', price: '7,50 €' },
+      { theme: 'Expos', day: 'Sam. 19', when: '10 h – 18 h', title: 'Collages et affiches d’ici', desc: 'Une expo sur l’affiche illustrée, avec un atelier collage le samedi.', place: 'Musée des Beaux-Arts', price: 'Gratuit -26 ans' },
+      { theme: 'Théâtre', day: 'Dim. 20', when: '16 h 00', title: 'Comédie en un acte', desc: 'Une heure de théâtre pour tous, dès 12 ans.', place: 'Le Quai', price: '15 €' },
+      { theme: 'Jeux vidéo', day: 'Dim. 20', when: '14 h 00', title: 'Tournoi rétro en équipe', desc: 'Consoles des années 90 en accès libre et tournoi sur inscription.', place: 'Bibliothèque Toussaint', price: 'Gratuit' },
+      { theme: 'Livres', day: 'Dim. 20', when: '11 h 00', title: 'Rencontre avec une autrice', desc: 'Lecture d\u2019extraits et séance de dédicaces autour d\u2019un premier roman.', place: 'Librairie Richer', price: 'Gratuit' }
+    ].map(e => ({ ...e, color: C[e.theme], poster: POSTERS[e.theme] }));
+    const f = this.state.filter;
+    const pl = [
+      ['Le Quai', 'img/79ce2b336b.png', '#FFFFFF', '58px'],
+      ['Le Chabada', 'img/bfdaa3a718.png', '#FFFFFF', '40px'],
+      ['Les 400 Coups', 'img/69f2f27a55.png', '#FFFFFF', '44px'],
+      ['Les cinémas Pathé Gaumont', 'img/67e95253e9.png', '#9E958C', '40px'],
+      ['Premiers Plans', 'img/22e31b018a.png', '#FFFFFF', '58px'],
+      ['Angers Nantes Opéra', 'img/75b6041a61.png', '#FFFFFF', '58px'],
+      ['Musées d\u2019Angers', 'img/36c7d1d492.png', '#2B2522', '56px'],
+      ['Angers Loire Métropole', 'img/9b43257f69.png', '#FFFFFF', '38px'],
+      ['Fnac', 'img/501cbc8e7e.png', '#FFFFFF', '56px']
+    ].map(p => ({ name: p[0], logo: p[1], bg: p[2], h: p[3] }));
+    const partners = pl.map(p => ({ ...p, dup: 'false', alt: p.name })).concat(pl.map(p => ({ ...p, dup: 'true', alt: '' })));
+    const filters = ['Tous', 'Cinéma', 'Concerts', 'Théâtre', 'Expos', 'Livres', 'Jeux vidéo'].map(l => ({
+      label: l, color: l === 'Tous' ? '#2B2522' : C[l], pressed: String(f === l),
+      bg: f === l ? '#2B2522' : 'transparent', fg: f === l ? '#FFFFFF' : '#2B2522',
+      pick: () => this.setState({ filter: l })
+    }));
+    const bud = this.state.budget;
+    const num = p => /gratuit/i.test(p) ? 0 : parseFloat(p.replace(',', '.'));
+    const events = all.filter(e => (f === 'Tous' || e.theme === f) && (bud >= 50 || num(e.price) <= bud));
+    const budgetLabel = bud === 0 ? 'Gratuit' : (bud >= 50 ? 'Sans limite' : 'Jusqu\u2019à ' + bud + ' €');
+    const setBudget = ev => this.setState({ budget: Number(ev.target.value) });
+    const st = this.state;
+    const opt = (key, label) => ({ label, pressed: String(st[key]), bg: st[key] ? '#2B2522' : '#FFFFFF', fg: st[key] ? '#FFFFFF' : '#2B2522', toggle: () => this.setState({ [key]: !st[key] }) });
+    const a11yOpts = [opt('big', 'Texte plus grand'), opt('hc', 'Contraste renforcé'), opt('still', 'Arrêter les animations')];
+    return { themes, filters, events, partners, budget: bud, budgetLabel, setBudget,
+      a11yOpen: st.a11yOpen, toggleA11y: () => this.setState({ a11yOpen: !st.a11yOpen }), a11yOpts,
+      rootClass: (st.hc ? 'hc ' : '') + (st.still ? 'still' : ''), zoom: st.big ? 1.18 : 1,
+      toggleStill: () => this.setState({ still: !st.still }), stillPressed: String(st.still), stillLabel: st.still ? 'Relancer le défilement' : 'Mettre en pause' };
+  }
+}
+</script>
+</body>
+</html>

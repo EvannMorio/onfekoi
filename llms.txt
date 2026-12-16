@@ -1,0 +1,9 @@
+# ONFÉKOI?
+
+> ONFÉKOI? rassemble au même endroit tous les événements culturels d'Angers (cinéma, concerts, théâtre, expos, livres, jeux vidéo), classés par thème et par date, et propose une sélection gratuite selon tes goûts. Projet étudiant (Master marketing digital), lancement à Angers.
+
+- [Accueil](index.html) : recherche par lieu, date, thème et budget, sorties du weekend.
+- [Agenda](agenda.html) : tous les événements du mois, filtrables (thème, date, budget, accès fauteuil).
+- [Abonnements](abonnements.html) : sélection gratuite ; newsletter 4,99 €/mois (2,99 € étudiant) ; journal papier 10,99 €/mois (5,99 € étudiant).
+- [Le mag](mag.html) : actu culturelle, interviews, recommandations.
+- [Contact](contact.html)
